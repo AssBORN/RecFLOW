@@ -1,0 +1,37 @@
+name: recflow
+
+services:
+  postgres:
+    image: postgres:16.14-trixie
+    container_name: recflow-postgres
+    environment:
+      POSTGRES_USER: recflow
+      POSTGRES_PASSWORD: recflow
+      POSTGRES_DB: recflow
+    ports:
+      - "55432:5432"
+    volumes:
+      - recflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recflow -d recflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8.2.7-alpine
+    container_name: recflow-redis
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports:
+      - "56379:6379"
+    volumes:
+      - recflow_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  recflow_pgdata:
+  recflow_redisdata:
