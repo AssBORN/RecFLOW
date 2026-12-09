@@ -7,3 +7,4 @@
 *.md text eol=lf
 *.yml text eol=lf
 *.docx binary
+*.bat text eol=crlf

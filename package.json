@@ -15,11 +15,13 @@
     "seed": "node src/server/seedCli.ts",
     "reset": "node src/server/seedCli.ts --reset",
     "test": "node --test tests/api.test.ts tests/mf.test.ts tests/models.test.ts tests/recommendationPolicy.test.ts tests/seedData.test.ts",
-    "infra:up": "docker compose up -d --wait",
+    "infra:up": "docker compose up -d --wait postgres redis",
     "infra:down": "docker compose down",
     "infra:logs": "docker compose logs -f --tail=50",
     "dev": "node src/server/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "docker:up": "docker compose up -d --build --wait --wait-timeout 180",
+    "docker:down": "docker compose down"
   },
   "dependencies": {
     "ioredis": "^6.1.0",

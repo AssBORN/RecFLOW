@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!vite.config.ts
+!tsconfig.json
+!src/
+!src/**
+!shared/
+!shared/**
+!web/
+!web/**
+web/dist/
+web/node_modules/

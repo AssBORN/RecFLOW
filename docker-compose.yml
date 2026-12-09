@@ -1,9 +1,39 @@
 name: recflow
 
 services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: recflow-app:local
+    pull_policy: build
+    container_name: recflow-app
+    init: true
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      DATABASE_URL: postgres://recflow:recflow@postgres:5432/recflow
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "127.0.0.1:8787:8787"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/health', {signal: AbortSignal.timeout(3000)}).then(async r => {if (!r.ok || !(await r.json()).ok) process.exit(1)}).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 6s
+      start_period: 30s
+      retries: 12
+    stop_grace_period: 20s
+
   postgres:
     image: postgres:16.14-trixie
     container_name: recflow-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_USER: recflow
       POSTGRES_PASSWORD: recflow
@@ -21,6 +51,7 @@ services:
   redis:
     image: redis:8.2.7-alpine
     container_name: recflow-redis
+    restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
     ports:
       - "56379:6379"
