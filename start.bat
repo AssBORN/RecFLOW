@@ -35,7 +35,7 @@ goto docker_not_ready
 echo Собираю приложение и запускаю контейнеры.
 echo Первый запуск скачивает образы и зависимости. Это может занять несколько минут.
 echo.
-call docker compose up -d --build --wait --wait-timeout 180
+call docker compose -f docker-compose.yml up -d --build --wait --wait-timeout 180
 if errorlevel 1 goto startup_error
 echo.
 echo RecFlow запущен: http://127.0.0.1:8787
@@ -68,10 +68,10 @@ goto failed
 :startup_error
 echo.
 echo Запуск не завершен. Подробности приведены выше.
-echo Проверьте подключение к интернету и свободные порты 8787, 55432, 56379.
+echo Проверьте подключение к интернету и свободный порт 8787.
 echo Если сервер уже запущен через npm, остановите его перед запуском Docker.
-call docker compose ps
-call docker compose logs --tail=30 app
+call docker compose -f docker-compose.yml ps
+call docker compose -f docker-compose.yml logs --tail=30 app
 goto failed
 
 :directory_error

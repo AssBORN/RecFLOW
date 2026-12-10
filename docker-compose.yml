@@ -38,8 +38,6 @@ services:
       POSTGRES_USER: recflow
       POSTGRES_PASSWORD: recflow
       POSTGRES_DB: recflow
-    ports:
-      - "55432:5432"
     volumes:
       - recflow_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -53,8 +51,6 @@ services:
     container_name: recflow-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
-    ports:
-      - "56379:6379"
     volumes:
       - recflow_redisdata:/data
     healthcheck:

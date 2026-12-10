@@ -15,7 +15,7 @@
     "seed": "node src/server/seedCli.ts",
     "reset": "node src/server/seedCli.ts --reset",
     "test": "node --test tests/api.test.ts tests/mf.test.ts tests/models.test.ts tests/recommendationPolicy.test.ts tests/seedData.test.ts",
-    "infra:up": "docker compose up -d --wait postgres redis",
+    "infra:up": "docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --wait postgres redis",
     "infra:down": "docker compose down",
     "infra:logs": "docker compose logs -f --tail=50",
     "dev": "node src/server/index.ts",
